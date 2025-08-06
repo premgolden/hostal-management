@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Leave Management Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Enhanced CSS with professional aesthetics and new features */
+        :root {
+            --bg-gradient-start: #f3e8ff; 
+            --bg-gradient-end: #e0f2fe; 
+            --bg-container: rgba(255, 255, 255, 0.85); 
+            --bg-card: #ffffff; 
+            --bg-input: #f9fafb; 
+            --bg-input-focus: #ffffff; 
+            --bg-th: #f9fafb; 
+            --bg-tr-hover: #f3f4f6; 
+            --text-primary: #1f2937; 
+            --text-secondary: #6b7280; 
+            --text-headings: #111827; 
+            --text-light: #ffffff; 
+            --border-color: #e5e7eb; 
+            --border-focus: #6366f1; 
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05); 
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); 
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --primary-color: #6366f1; 
+            --primary-hover: #4f46e5; 
+            --success-color: #22c55e; 
+            --danger-color: #ef4444; 
+            --warning-color: #f59e0b; 
+            --info-color: #3b82f6;
+            --announcement-color: #8b5cf6;
+            --profile-color: #8b5cf6;
+            --room-color: #ec4899;
+            --report-color: #10b981;
+            --font-family: 'Poppins', sans-serif; 
+            --border-radius: 0.75rem;
+            --transition: all 0.3s ease;
+            --header-height: 80px;
+        }
+        .theme-dark {
+            --bg-gradient-start: #1e293b; 
+            --bg-gradient-end: #0f172a; 
+            --bg-container: rgba(30, 41, 59, 0.85); 
+            --bg-card: #334155; 
+            --bg-input: #475569; 
+            --bg-input-focus: #475569; 
+            --bg-th: #475569; 
+            --bg-tr-hover: #4b5a70; 
+            --text-primary: #e2e8f0; 
+            --text-secondary: #94a3b8; 
+            --text-headings: #f8fafc; 
+            --text-light: #ffffff; 
+            --border-color: #475569; 
+            --border-focus: #818cf8;
+        }
+        .theme-neon {
+            --bg-gradient-start: #0d0221; 
+            --bg-gradient-end: #0c0014; 
+            --bg-container: rgba(20, 2, 41, 0.85); 
+            --bg-card: #140b29; 
+            --bg-input: #20133e; 
+            --bg-input-focus: #2c1a58; 
+            --bg-th: #2c1a58; 
+            --bg-tr-hover: #20133e; 
+            --text-primary: #e0d9f7; 
+            --text-secondary: #a394c7; 
+            --text-headings: #ffffff; 
+            --text-light: #ffffff; 
+            --border-color: #3a2a6b; 
+            --border-focus: #a78bfa; 
+            --shadow-lg: 0 10px 15px -3px rgb(167 139 250 / 0.2), 0 4px 6px -4px rgb(167 139 250 / 0.2);
+            --primary-color: #a78bfa;
+            --primary-hover: #8b5cf6;
+            --announcement-color: #f472b6;
+            --profile-color: #c084fc;
+            --room-color: #f472b6;
+            --report-color: #6ee7b7;
+        }
+        .theme-pastel {
+            --bg-gradient-start: #fde2e4; 
+            --bg-gradient-end: #e2ece9; 
+            --bg-container: rgba(255, 255, 255, 0.85); 
+            --bg-card: #ffffff; 
+            --bg-input: #fdfaf6; 
+            --bg-input-focus: #ffffff; 
+            --bg-th: #fde2e4; 
+            --bg-tr-hover: #fcefed; 
+            --text-primary: #574f4a; 
+            --text-secondary: #8c7d73; 
+            --text-headings: #d9666f; 
+            --text-light: #ffffff; 
+            --border-color: #fcefed; 
+            --border-focus: #d9666f;
+            --primary-color: #d9666f;
+            --primary-hover: #c94b55;
+            --announcement-color: #64b5f6;
+            --profile-color: #f9a8d4;
+            --room-color: #f9a8d4;
+            --report-color: #6ee7b7;
+        }
+        *, *::before, *::after { 
+            box-sizing: border-box; 
+            margin: 0;
+            padding: 0;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-input); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-hover); }
+        body { 
+            font-family: var(--font-family); 
+            margin: 0; 
+            background-image: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end)); 
+            color: var(--text-primary); 
+            display: flex; 
+            justify-content: center; 
+            align-items: flex-start; 
+            min-height: 100vh; 
+            padding: 2rem 0; 
+            transition: background-image 0.5s ease; 
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 20%),
+                        radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 20%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .container { 
+            width: 95%; 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 2rem; 
+            background-color: var(--bg-container); 
+            backdrop-filter: blur(12px); 
+            border-radius: var(--border-radius); 
+            box-shadow: var(--shadow-lg); 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            position: relative; 
+            z-index: 1;
+            transition: var(--transition);
+        }
+        .page, .admin-section { 
+            display: none; 
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page.active, .admin-section.active { 
+            display: block; 
+        }
+        .theme-switcher { 
+            display: flex; 
+            gap: 0.5rem; 
+            background: color-mix(in srgb, var(--bg-card) 50%, transparent); 
+            padding: 0.5rem; 
+            border-radius: 2rem; 
+            box-shadow: var(--shadow-sm); 
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--border-color);
+        }
+        .theme-btn { 
+            width: 24px; 
+            height: 24px; 
+            border-radius: 50%; 
+            border: 2px solid var(--border-color); 
+            cursor: pointer; 
+            transition: var(--transition); 
+        }
+        .theme-btn:hover, .theme-btn.active { 
+            transform: scale(1.1); 
+            border-color: var(--primary-color); 
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 30%, transparent);
+        }
+        .theme-light { background: linear-gradient(135deg, #f3e8ff, #e0f2fe); } 
+        .theme-dark { background: linear-gradient(135deg, #1e293b, #0f172a); } 
+        .theme-neon { background: linear-gradient(135deg, #0d0221, #240046); } 
+        .theme-pastel { background: linear-gradient(135deg, #fde2e4, #e2ece9); }
+        .auth-container { 
+            max-width: 450px; 
+            margin: 3rem auto; 
+            padding: 2.5rem; 
+            background: var(--bg-card); 
+            border-radius: var(--border-radius); 
+            box-shadow: var(--shadow-lg); 
+            text-align: center; 
+            position: relative;
+            overflow: hidden;
+        }
+        .auth-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-hover));
+        }
+        .auth-container .theme-switcher { 
+            margin: 0 auto 2rem auto; 
+        }
+        .auth-container h2 { 
+            margin-top: 0; 
+            margin-bottom: 0.5rem; 
+            color: var(--primary-color); 
+            font-weight: 600; 
+            font-size: 1.8rem;
+            position: relative;
+            display: inline-block;
+        }
+        .auth-container h2::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        .auth-container p { 
+            margin-bottom: 2rem; 
+            color: var(--text-secondary); 
+            font-size: 1.05rem;
+        }
+        .card { 
+            background: var(--bg-card); 
+            padding: 1.5rem 2rem; 
+            border-radius: var(--border-radius); 
+            box-shadow: var(--shadow-md); 
+            margin-bottom: 2rem; 
+            overflow: hidden; 
+            border: 1px solid var(--border-color); 
+            transition: var(--transition);
+            position: relative;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .card-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 1.5rem; 
+            padding-bottom: 1rem; 
+            border-bottom: 1px solid var(--border-color); 
+            flex-wrap: wrap; 
+            gap: 1rem; 
+        }
+        .card-header h3 { 
+            margin: 0; 
+            color: var(--text-headings); 
+            font-weight: 600; 
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .card-header h3::before {
+            content: "";
+            display: block;
+            width: 6px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        form { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 1.25rem; 
+        }
+        .form-group {
+            position: relative;
+        }
+        input, select, textarea { 
+            padding: 0.85rem 1rem 0.85rem 3rem; 
+            border: 1px solid var(--border-color); 
+            border-radius: 0.5rem; 
+            font-size: 1rem; 
+            font-family: var(--font-family); 
+            width: 100%; 
+            transition: var(--transition); 
+            background-color: var(--bg-input); 
+            color: var(--text-primary); 
+        }
+        textarea { padding: 0.85rem 1rem; }
+        input:focus, select:focus, textarea:focus { 
+            outline: none; 
+            border-color: var(--border-focus); 
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--border-focus) 30%, transparent); 
+            background-color: var(--bg-input-focus); 
+        }
+        input:disabled, textarea:disabled, button:disabled { 
+            cursor: not-allowed; 
+            opacity: 0.6; 
+        }
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 0.5rem; 
+            padding: 0.85rem 1.5rem; 
+            border: none; 
+            border-radius: 0.5rem; 
+            cursor: pointer; 
+            font-size: 1rem; 
+            font-weight: 500; 
+            transition: var(--transition); 
+            text-decoration: none; 
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+        .btn:hover:not(:disabled) { 
+            box-shadow: var(--shadow-md); 
+            transform: translateY(-3px); 
+        }
+        .btn:hover:not(:disabled)::after {
+            opacity: 0.15;
+        }
+        .btn:active:not(:disabled) { 
+            transform: translateY(0); 
+            box-shadow: var(--shadow-sm); 
+        }
+        .btn-primary { 
+            background-color: var(--primary-color); 
+            color: var(--text-light); 
+        }
+        .btn-primary:hover:not(:disabled) { 
+            background-color: var(--primary-hover); 
+        }
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: var(--text-light);
+        }
+        .btn-danger:hover:not(:disabled) {
+            background-color: color-mix(in srgb, var(--danger-color) 85%, black);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .btn-outline:hover {
+            background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+        }
+        .btn-link { 
+            background: none; 
+            border: none; 
+            color: var(--primary-color); 
+            cursor: pointer; 
+            text-decoration: underline; 
+            padding: 0; 
+            font-size: 0.9rem; 
+        }
+        .btn-link:hover {
+            text-decoration: none;
+        }
+        .dashboard-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 2rem; 
+            flex-wrap: wrap; 
+            gap: 1.5rem; 
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .header-left { 
+            flex-grow: 1; 
+        }
+        .header-right { 
+            display: flex; 
+            align-items: center; 
+            gap: 1.5rem; 
+        }
+        .welcome-msg { 
+            margin: 0; 
+            font-size: 1.5rem; 
+            font-weight: 600; 
+            color: var(--text-headings); 
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .welcome-msg::before {
+            content: "👋";
+            font-size: 1.2rem;
+        }
+        .welcome-msg span { 
+            font-weight: 400; 
+            color: var(--text-secondary); 
+        }
+        .grid-layout { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 2rem; 
+        }
+        .admin-nav-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+            border: 1px solid var(--border-color);
+        }
+        .admin-nav-buttons .btn {
+            flex-grow: 1;
+            background: transparent;
+            border: 2px solid transparent;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .admin-nav-buttons .btn .fa-solid,
+        .admin-nav-buttons .btn .fas { margin-right: 0.75rem; transition: transform 0.3s; }
+        .admin-nav-buttons .btn:hover:not(.active) {
+            background-color: var(--bg-tr-hover);
+            color: var(--text-primary);
+        }
+        .admin-nav-buttons .btn.active {
+            color: var(--text-light);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .admin-nav-buttons .btn.active .fa-solid,
+        .admin-nav-buttons .btn.active .fas { transform: scale(1.1) rotate(-5deg); }
+        .admin-nav-buttons .btn[data-target="availabilitySection"].active { background: linear-gradient(45deg, var(--info-color), #60a5fa); }
+        .admin-nav-buttons .btn[data-target="manageStudentsSection"].active { background: linear-gradient(45deg, var(--success-color), #4ade80); }
+        .admin-nav-buttons .btn[data-target="leaveRecordsSection"].active { background: linear-gradient(45deg, var(--warning-color), #fcd34d); }
+        .admin-nav-buttons .btn[data-target="announcementsSection"].active { background: linear-gradient(45deg, var(--announcement-color), #a78bfa); }
+        .admin-nav-buttons .btn[data-target="roomManagementSection"].active { background: linear-gradient(45deg, var(--room-color), #ec4899); }
+        .admin-nav-buttons .btn[data-target="reportsSection"].active { background: linear-gradient(45deg, var(--report-color), #10b981); }
+
+        .notification-bar { 
+            padding: 1rem 1.5rem; 
+            border-radius: var(--border-radius); 
+            margin-bottom: 2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background-color: color-mix(in srgb, var(--warning-color) 20%, var(--bg-card)); 
+            border: 1px solid var(--warning-color); 
+            color: var(--text-headings); 
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .notification-bar button { 
+            background: none; 
+            border: none; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            color: var(--text-secondary); 
+            transition: var(--transition);
+        }
+        .notification-bar button:hover {
+            color: var(--text-headings);
+            transform: scale(1.1);
+        }
+        .form-message { 
+            padding: 1rem; 
+            border-radius: var(--border-radius); 
+            margin-top: 1rem; 
+            background-color: color-mix(in srgb, var(--primary-color) 10%, var(--bg-card)); 
+            border: 1px solid var(--primary-color); 
+            color: var(--text-secondary); 
+            font-size: 0.9rem; 
+        }
+        .table-wrapper { 
+            overflow-x: auto; 
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 0;
+            min-width: 600px;
+        }
+        th, td { 
+            padding: 0.9rem 1rem; 
+            text-align: left; 
+            border-bottom: 1px solid var(--border-color); 
+            vertical-align: middle; 
+        }
+        th { 
+            background-color: var(--bg-th); 
+            font-weight: 600; 
+            font-size: 0.8rem; 
+            text-transform: uppercase; 
+            color: var(--text-secondary); 
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        tbody tr:last-child td { 
+            border-bottom: none; 
+        }
+        tbody tr:hover { 
+            background-color: var(--bg-tr-hover); 
+        }
+        .student-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        .student-info-cell {
+            display: flex;
+            align-items: center;
+        }
+        .student-info-details {
+            display: flex;
+            flex-direction: column;
+        }
+        .student-info-details .name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .student-info-details .roll {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .btn-sm { 
+            padding: 0.4rem 0.8rem; 
+            font-size: 0.8rem; 
+        }
+        .status-on-leave, .status-returned, .status-pending { 
+            color: white; 
+            padding: 0.2rem 0.6rem; 
+            border-radius: 1rem; 
+            font-size: 0.8rem; 
+            font-weight: 500; 
+            text-align: center; 
+            display: inline-block;
+        }
+        .status-on-leave { 
+            background-color: var(--warning-color); 
+        }
+        .status-returned { 
+            background-color: var(--success-color); 
+        }
+        .status-pending {
+            background-color: var(--info-color);
+        }
+        .modal-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0, 0, 0, 0.6); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 1000; 
+            opacity: 0; 
+            visibility: hidden; 
+            transition: opacity 0.3s; 
+            backdrop-filter: blur(3px);
+        }
+        .modal-overlay.active { 
+            opacity: 1; 
+            visibility: visible; 
+        }
+        .modal-content { 
+            background: var(--bg-card); 
+            padding: 2rem; 
+            border-radius: var(--border-radius); 
+            width: 90%; 
+            max-width: 500px; 
+            transform: scale(0.95); 
+            transition: transform 0.3s; 
+            box-shadow: var(--shadow-lg); 
+            color: var(--text-primary); 
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+        .modal-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-hover));
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+        .modal-overlay.active .modal-content { 
+            transform: scale(1); 
+        }
+        .modal-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 1rem; 
+        }
+        .modal-header h3 { 
+            margin: 0; 
+            color: var(--text-headings); 
+        }
+        .modal-close-btn { 
+            font-size: 1.5rem; 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            color: var(--text-secondary); 
+            transition: var(--transition);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        .modal-close-btn:hover {
+            background: var(--bg-tr-hover);
+            color: var(--text-headings);
+        }
+        .modal-footer { 
+            margin-top: 1.5rem; 
+            display: flex; 
+            justify-content: flex-end; 
+            gap: 0.75rem; 
+        }
+        .refresh-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .refresh-btn .fas { transition: transform 0.5s ease; }
+        .refresh-btn:hover .fas { transform: rotate(180deg); }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--text-primary) 10%, transparent);
+        }
+        .stat-card .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+        .stat-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-headings);
+            line-height: 1;
+        }
+        #totalStudents + .stat-value, #totalStudents + .stat-value + .stat-icon { color: var(--primary-color); }
+        #onLeaveCount + .stat-value, #onLeaveCount + .stat-value + .stat-icon { color: var(--warning-color); }
+        #availableCount + .stat-value, #availableCount + .stat-value + .stat-icon { color: var(--success-color); }
+        #pendingLeaves + .stat-value, #pendingLeaves + .stat-value + .stat-icon { color: var(--info-color); }
+
+        .date-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .date-controls .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        .date-controls input {
+            padding-left: 1rem;
+        }
+        .quick-date-btn {
+            padding: 0.5rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .quick-date-btn:hover {
+            background: var(--bg-tr-hover);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .action-btn {
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+        }
+        .action-btn:hover {
+            background: var(--bg-tr-hover);
+            transform: translateY(-2px);
+        }
+        .print-btn {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+        }
+        .print-btn:hover {
+            background: var(--bg-tr-hover);
+        }
+        .today-btn {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .today-btn:hover {
+            background: var(--primary-hover);
+        }
+        .credit-section {
+            margin-top: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            perspective: 1000px;
+        }
+        .developer-card {
+            background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 80%, black), color-mix(in srgb, var(--primary-hover) 80%, black));
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            color: white;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .developer-card-inner {
+            transform: translateZ(40px);
+        }
+        .developer-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+        .developer-card::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 60%);
+            transform-origin: center center;
+            z-index: 0;
+            animation: rotate 10s linear infinite;
+            transform: translate(-50%, -50%);
+        }
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        .developer-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+        .developer-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .developer-icon i {
+            color: white;
+            font-size: 2rem;
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+        .developer-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .developer-title {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            background: -webkit-linear-gradient(45deg, #fff, #ddd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .developer-tagline {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            max-width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        .contact-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1.5rem;
+        }
+        .contact-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .contact-modal-content {
+            padding: 1.5rem;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-label {
+            font-weight: 600;
+            color: var(--text-headings);
+            margin-bottom: 0.2rem;
+            font-size: 0.9rem;
+        }
+        .contact-value {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        .announcement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        .announcement-item {
+            background-color: var(--bg-input);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--announcement-color);
+        }
+        .announcement-item h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-headings);
+        }
+        .announcement-item p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .announcement-item .timestamp {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            opacity: 0.7;
+            margin-top: 0.75rem;
+            text-align: right;
+        }
+        
+        .student-announcement-area { margin-bottom: 2rem; }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .profile-main-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--profile-color), var(--primary-color));
+            color: white;
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .profile-info-card .card-header { padding-bottom: 0.75rem; margin-bottom: 1rem; }
+        .profile-info-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border-color); }
+        .profile-info-row:last-child { border-bottom: none; }
+        .profile-info-label { font-weight: 500; color: var(--text-secondary); }
+        .profile-info-value { font-weight: 600; color: var(--text-primary); }
+        
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .room-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .room-header {
+            background: linear-gradient(45deg, var(--room-color), var(--primary-color));
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        .room-body {
+            padding: 1.5rem;
+        }
+        .room-occupants {
+            min-height: 100px;
+        }
+        .room-occupant {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .room-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: var(--report-color);
+        }
+        .report-icon {
+            font-size: 2.5rem;
+            color: var(--report-color);
+            margin-bottom: 1rem;
+        }
+        .report-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-headings);
+        }
+        .report-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .floating-action-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        .floating-action-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.6);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-radius: 0.5rem 0.5rem 0 0;
+            transition: var(--transition);
+            font-weight: 500;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+        }
+        .tab.active {
+            color: var(--primary-color);
+            position: relative;
+        }
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 3px;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .dashboard-widgets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .widget {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+        .widget:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .widget-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            gap: 0.75rem;
+        }
+        .widget-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        .widget-title {
+            font-weight: 600;
+            color: var(--text-headings);
+        }
+        .widget-content {
+            color: var(--text-secondary);
+        }
+        
+        .calendar-container { padding: 2rem; border-radius: var(--border-radius); background: var(--bg-card); box-shadow: var(--shadow-md); }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        #currentMonthYear { font-size: 1.5rem; font-weight: 600; color: var(--text-headings); }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1rem;
+        }
+        .calendar-day {
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding-bottom: 0.5rem;
+        }
+        .calendar-date {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+            font-weight: 500;
+            position: relative;
+            border: 2px solid transparent;
+        }
+        .calendar-date.other-month { color: var(--text-secondary); opacity: 0.5; }
+        .calendar-date:not(.other-month):hover { background: var(--bg-tr-hover); }
+        .calendar-date.active {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 700;
+        }
+        .calendar-date.has-leave { border-color: var(--warning-color); }
+        .calendar-date.has-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--warning-color);
+        }
+        .calendar-date.active.has-leave { border-color: var(--bg-card); }
+        
+        .help-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .help-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+        .help-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-color: var(--primary-color);
+        }
+        .help-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-headings);
+        }
+        .help-icon {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .student-dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            grid-template-areas:
+                "status-card status-card quick-actions"
+                "leave-form leave-history leave-history"
+                "room-details room-details roommates";
+        }
+        .student-status-card { grid-area: status-card; }
+        .student-quick-actions { grid-area: quick-actions; }
+        .student-leave-form { grid-area: leave-form; }
+        .student-leave-history { grid-area: leave-history; }
+        .student-room-details { grid-area: room-details; }
+        .student-roommates-widget { grid-area: roommates; }
+        
+        .student-greeting { font-size: 1.8rem; font-weight: 300; margin-bottom: 0.5rem; color: var(--text-secondary); }
+        .student-greeting strong { font-weight: 600; color: var(--text-primary); }
+
+        .status-card-big {
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .status-card-big.available { background: linear-gradient(135deg, var(--success-color), #4ade80); }
+        .status-card-big.on-leave { background: linear-gradient(135deg, var(--warning-color), #fcd34d); }
+        .status-card-big .icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.8; }
+        .status-card-big h3 { margin: 0; font-size: 1.5rem; font-weight: 600; }
+        .status-card-big p { margin: 0.5rem 0 0; opacity: 0.9; }
+
+        .quick-actions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            height: 100%;
+        }
+        .quick-action-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .quick-action-btn:hover {
+            transform: translateX(5px);
+            border-color: var(--primary-color);
+            background-color: var(--bg-tr-hover);
+        }
+        .quick-action-btn .icon { color: var(--primary-color); }
+        
+        .roommate-list { display: flex; flex-direction: column; gap: 1rem; }
+        .roommate-item { display: flex; align-items: center; gap: 1rem; background-color: var(--bg-input); padding: 0.75rem; border-radius: 0.5rem; }
+        
+        .search-results-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .search-result-item {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .search-result-item:hover { background-color: var(--bg-tr-hover); }
+        .search-result-item:not(:last-child) { border-bottom: 1px solid var(--border-color); }
+
+        @media (max-width: 1200px) {
+            .student-dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-areas:
+                    "status-card quick-actions"
+                    "leave-form leave-form"
+                    "leave-history leave-history"
+                    "room-details roommates";
+            }
+        }
+        @media (max-width: 992px) { 
+            .grid-layout { 
+                grid-template-columns: 1fr; 
+            } 
+            .report-grid, .room-grid, .dashboard-widgets, .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) { 
+            body { 
+                padding: 1rem 0; 
+            } 
+            .container { 
+                padding: 1rem; 
+            } 
+            .dashboard-header { 
+                flex-direction: column; 
+                align-items: flex-start; 
+            } 
+            .welcome-msg { 
+                font-size: 1.25rem; 
+            } 
+            .auth-container { 
+                margin: 2rem auto; 
+                padding: 1.5rem; 
+            }
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .developer-card { padding: 1.2rem; }
+            .developer-name { font-size: 1.2rem; }
+            .developer-tagline { font-size: 0.9rem; }
+            .admin-nav-buttons {
+                flex-direction: column;
+            }
+            .tabs {
+                flex-wrap: wrap;
+            }
+            .student-dashboard-grid {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "status-card"
+                    "quick-actions"
+                    "leave-form"
+                    "leave-history"
+                    "room-details"
+                    "roommates";
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="loginPage" class="page">
+            <div class="auth-container">
+                <div class="theme-switcher"></div>
+                <h2>Hostel Portal</h2>
+                <p>Welcome back! Please login to continue.</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <span class="input-icon"><i class="fas fa-user"></i></span>
+                        <input type="text" id="loginUsername" placeholder="Roll Number / Admin Phone" required>
+                    </div>
+                    <div class="form-group">
+                        <span class="input-icon"><i class="fas fa-lock"></i></span>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" id="rememberMe"> Remember me
+                        </label>
+                        <button type="button" id="forgotPasswordBtn" class="btn-link">Forgot password?</button>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <div style="margin-top: 1.5rem; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center;">
+                    <button id="showSignUpBtn" class="btn-link">Create an account</button>
+                    <div class="refresh-btn" id="loginRefreshBtn" title="Refresh">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="credit-section">
+                    <div class="developer-card" id="developerCard">
+                        <div class="developer-card-inner">
+                            <div class="developer-header">
+                                <div class="developer-icon">
+                                    <i class="fas fa-meteor"></i>
+                                </div>
+                                <div class="developer-name">Shaan</div>
+                                <div class="developer-title">Lead Developer</div>
+                            </div>
+                            <div class="developer-tagline">
+                                Crafting elegant solutions for modern challenges.
+                            </div>
+                            <button id="contactBtn" class="contact-btn">
+                                <i class="fas fa-envelope"></i> Contact Developer
+                            </button>
+                             <div class="social-links">
+                                <a href="https://www.linkedin.com/in/shaan-shaurya-4bba4030b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="https://github.com/wayneSHAAN" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
+                                <a href="https://x.com/AgnihotryS42652" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="signUpPage" class="page"></div>
+        
+        <div id="studentDashboard" class="page"></div>
+        
+        <div id="adminPanel" class="page"></div>
+        
+        <div id="profilePage" class="page"></div>
+    </div>
+
+    <div id="universalModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle"></h3>
+                <button id="modalCloseBtn" class="modal-close-btn">×</button>
+            </div>
+            <div id="modalBody"></div>
+            <div id="modalFooter" class="modal-footer"></div>
+        </div>
+    </div>
+    
+    <div class="floating-action-btn" id="fabHelp">
+        <i class="fas fa-question"></i>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- STATE & GLOBAL VARS ---
+            let state = { 
+                currentUser: null, 
+                students: JSON.parse(localStorage.getItem('students')) || [], 
+                leaves: JSON.parse(localStorage.getItem('leaves')) || [], 
+                announcements: JSON.parse(localStorage.getItem('announcements')) || [],
+                dismissedNotifications: JSON.parse(sessionStorage.getItem('dismissedNotifications')) || [], 
+                otpContext: { otp: null, rollNumber: null },
+                rooms: JSON.parse(localStorage.getItem('rooms')) || [
+                    { id: 'room101', number: '101', capacity: 4, occupants: ['S001', 'S002', 'S003'] },
+                    { id: 'room102', number: '102', capacity: 4, occupants: ['S004', 'S005'] },
+                    { id: 'room201', number: '201', capacity: 4, occupants: ['S007', 'S008', 'S009'] },
+                    { id: 'room202', number: '202', capacity: 4, occupants: ['S010'] },
+                    { id: 'room301', number: '301', capacity: 4, occupants: ['S011', 'S012'] },
+                    { id: 'room302', number: '302', capacity: 4, occupants: ['S013', 'S014', 'S015'] }
+                ],
+                reports: [
+                    { id: 'report1', title: 'Monthly Leave Summary', description: 'Detailed report of all leave requests for the month', icon: 'fas fa-file-alt' },
+                    { id: 'report2', title: 'Hostel Occupancy Report', description: 'Current and historical occupancy rates', icon: 'fas fa-bed' },
+                    { id: 'report3', title: 'Student Attendance', description: 'Attendance patterns and statistics', icon: 'fas fa-user-check' },
+                    { id: 'report4', title: 'Financial Report', description: 'Hostel fees and payments summary', icon: 'fas fa-coins' }
+                ]
+            };
+            
+            let adminUpdateInterval = null;
+            let currentTheme = localStorage.getItem('theme') || 'theme-light';
+            
+            // --- HTML INJECTION & THEME SETUP ---
+            function setupInitialHTML() {
+                document.getElementById('signUpPage').innerHTML = `
+                    <div class="auth-container">
+                        <h2>Create Student Account</h2>
+                        <p>Fill in the details below to register.</p>
+                        <form id="signUpForm">
+                            <div class="form-group"><span class="input-icon"><i class="fas fa-user-circle"></i></span><input type="text" id="signUpName" placeholder="Full Name" required></div>
+                            <div class="form-group"><span class="input-icon"><i class="fas fa-id-card"></i></span><input type="text" id="signUpRollNumber" placeholder="Roll Number" required></div>
+                            <div class="form-group"><span class="input-icon"><i class="fas fa-phone"></i></span><input type="tel" id="signUpPhone" placeholder="Phone Number" required></div>
+                            <div class="form-group"><span class="input-icon"><i class="fas fa-university"></i></span><input type="text" id="signUpBranch" placeholder="Branch (e.g., CSE)" required></div>
+                            <div class="form-group"><span class="input-icon"><i class="fas fa-graduation-cap"></i></span><input type="text" id="signUpSemester" placeholder="Semester (e.g., 5)" required></div>
+                            <div class="form-group"><span class="input-icon"><i class="fas fa-paw"></i></span><input type="text" id="signUpPetName" placeholder="What is your pet's name? (for recovery)" required></div>
+                            <div class="form-group"><span class="input-icon"><i class="fas fa-lock"></i></span><input type="password" id="signUpPassword" placeholder="Password" required></div>
+                            <button type="submit" class="btn btn-primary">Sign Up</button>
+                        </form>
+                        <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+                            Already registered? <button id="showLoginBtn" class="btn-link">Login here</button>
+                            <div class="refresh-btn" id="signupRefreshBtn" style="margin: 1rem auto 0;" title="Refresh">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                        </p>
+                    </div>`;
+                
+                document.getElementById('studentDashboard').innerHTML = `
+                    <div class="dashboard-header">
+                        <div class="header-left">
+                             <div id="studentWelcomeMessage"></div>
+                        </div>
+                        <div class="header-right">
+                            <div class="theme-switcher"></div>
+                            <div class="refresh-btn" id="studentRefreshBtn" title="Refresh"><i class="fas fa-sync-alt"></i></div>
+                            <button id="studentLogoutBtn" class="btn btn-outline">Logout</button>
+                        </div>
+                    </div>
+                     <div class="tabs">
+                        <button class="tab active" data-target="dashboardContent"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
+                        <button class="tab" data-target="profileContent"><i class="fas fa-user-circle"></i> My Profile</button>
+                        <button class="tab" data-target="calendarContent"><i class="fas fa-calendar-alt"></i> Calendar</button>
+                    </div>
+                    <div id="studentNotificationArea"></div>
+                    <div id="studentAnnouncementArea" class="student-announcement-area"></div>
+                    
+                    <div id="dashboardContent" class="tab-content active">
+                       <div class="student-dashboard-grid">
+                            <div class="card student-status-card" id="studentStatusCard"></div>
+                            <div class="student-quick-actions">
+                                 <div class="quick-actions-list">
+                                    <button class="quick-action-btn" id="quickApplyLeave"><span class="icon"><i class="fas fa-plane-departure"></i></span> Apply for Leave</button>
+                                    <button class="quick-action-btn" id="quickViewHistory"><span class="icon"><i class="fas fa-history"></i></span> View History</button>
+                                    <button class="quick-action-btn" id="quickViewProfile"><span class="icon"><i class="fas fa-user-circle"></i></span> Go to Profile</button>
+                                </div>
+                            </div>
+                            <div class="card student-leave-form">
+                                <div class="card-header"><h3><i class="fas fa-plane-departure"></i> Apply for Leave</h3></div>
+                                <form id="leaveApplicationForm">
+                                    <div class="form-group">
+                                        <span class="input-icon"><i class="fas fa-calendar-alt"></i></span><input type="datetime-local" id="leaveDate" required>
+                                        <button type="button" class="today-btn" onclick="setToday('leaveDate')">Today</button>
+                                    </div>
+                                    <div class="form-group">
+                                        <span class="input-icon"><i class="fas fa-calendar-check"></i></span><input type="datetime-local" id="returnDate" required>
+                                        <button type="button" class="today-btn" onclick="setToday('returnDate')">Today</button>
+                                    </div>
+                                    <div class="form-group">
+                                        <textarea id="leaveReason" placeholder="Reason for leave (Optional)"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                                </form>
+                                <div id="leaveFormDisabledMessage" class="form-message" style="display: none;"></div>
+                            </div>
+                             <div class="card student-leave-history">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-history"></i> My Leave History</h3>
+                                    <button class="print-btn" onclick="printStudentLeaveHistory()"><i class="fas fa-print"></i> Print</button>
+                                </div>
+                                <div class="table-wrapper"><table id="studentLeaveHistoryTable"></table></div>
+                            </div>
+                            <div class="card student-room-details">
+                               <div class="widget-header">
+                                    <div class="widget-icon"><i class="fas fa-bed"></i></div>
+                                    <h3 class="widget-title">My Room Details</h3>
+                                </div>
+                                <div class="widget-content" id="studentRoomDetails"></div>
+                            </div>
+                             <div class="card student-roommates-widget">
+                                <div class="widget-header">
+                                    <div class="widget-icon"><i class="fas fa-user-friends"></i></div>
+                                    <h3 class="widget-title">Roommates</h3>
+                                </div>
+                                <div class="widget-content" id="studentRoommates"></div>
+                            </div>
+                       </div>
+                    </div>
+                    
+                    <div id="profileContent" class="tab-content">
+                        <div class="profile-grid">
+                            <div class="card profile-main-card">
+                                <div id="profileAvatar" class="profile-avatar">S</div>
+                                <h2 id="profileName" style="color: var(--text-headings); margin-bottom: 0.5rem;"></h2>
+                                <p id="profileRoll" style="color: var(--text-secondary); margin-bottom: 2rem;"></p>
+                                <button class="btn btn-primary" id="changePasswordBtn"><i class="fas fa-key"></i> Change Password</button>
+                            </div>
+                             <div class="card profile-info-card">
+                                 <div class="card-header"><h3><i class="fas fa-user"></i> Personal Details</h3> <button class="btn btn-sm btn-outline" id="editProfileBtn">Edit</button></div>
+                                 <div class="profile-info-row"><span class="profile-info-label">Full Name</span><span class="profile-info-value" id="profileDetailName"></span></div>
+                                 <div class="profile-info-row"><span class="profile-info-label">Phone</span><span class="profile-info-value" id="profileDetailPhone"></span></div>
+                            </div>
+                            <div class="card profile-info-card">
+                                 <div class="card-header"><h3><i class="fas fa-graduation-cap"></i> Academic Details</h3></div>
+                                 <div class="profile-info-row"><span class="profile-info-label">Branch</span><span class="profile-info-value" id="profileDetailBranch"></span></div>
+                                 <div class="profile-info-row"><span class="profile-info-label">Semester</span><span class="profile-info-value" id="profileDetailSemester"></span></div>
+                            </div>
+                            <div class="card profile-info-card">
+                                 <div class="card-header"><h3><i class="fas fa-door-closed"></i> Hostel Details</h3></div>
+                                 <div class="profile-info-row"><span class="profile-info-label">Room No.</span><span class="profile-info-value" id="profileDetailRoom"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="calendarContent" class="tab-content">
+                        <div class="calendar-container">
+                             <div class="calendar-header">
+                                <button class="btn btn-outline" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                                <h2 id="currentMonthYear"></h2>
+                                <button class="btn btn-outline" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="calendar-grid">
+                                <div class="calendar-day">Sun</div><div class="calendar-day">Mon</div><div class="calendar-day">Tue</div><div class="calendar-day">Wed</div><div class="calendar-day">Thu</div><div class="calendar-day">Fri</div><div class="calendar-day">Sat</div>
+                            </div>
+                        </div>
+                    </div>`;
+                
+                document.getElementById('adminPanel').innerHTML = `
+                    <div class="dashboard-header">
+                        <div class="header-left"><h2 class="welcome-msg">Admin <span>Dashboard</span></h2></div>
+                        <div class="header-right">
+                            <div class="theme-switcher"></div>
+                            <div class="refresh-btn" id="adminRefreshBtn" title="Refresh"><i class="fas fa-sync-alt"></i></div>
+                            <button id="adminResetPasswordBtn" class="btn btn-outline"><i class="fas fa-key"></i> Reset Password</button>
+                            <button id="adminLogoutBtn" class="btn btn-outline">Logout</button>
+                        </div>
+                    </div>
+                    <div class="stats-container">
+                        <div class="stat-card"><i class="fas fa-users stat-icon"></i><h3 id="totalStudents">Total Students</h3><div class="stat-value">0</div></div>
+                        <div class="stat-card"><i class="fas fa-user-clock stat-icon"></i><h3 id="onLeaveCount">On Leave</h3><div class="stat-value">0</div></div>
+                        <div class="stat-card"><i class="fas fa-user-check stat-icon"></i><h3 id="availableCount">Available</h3><div class="stat-value">0</div></div>
+                        <div class="stat-card"><i class="fas fa-hourglass-half stat-icon"></i><h3 id="pendingLeaves">Pending Leaves</h3><div class="stat-value">0</div></div>
+                        <div class="stat-card"><i class="fas fa-bed stat-icon"></i><h3 id="roomOccupancy">Room Occupancy</h3><div class="stat-value">0%</div></div>
+                    </div>
+                    <div class="admin-nav-buttons">
+                        <button class="btn active" data-target="availabilitySection"><i class="fa-solid fa-chart-pie"></i>Availability</button>
+                        <button class="btn" data-target="manageStudentsSection"><i class="fa-solid fa-user-graduate"></i>Manage Students</button>
+                        <button class="btn" data-target="leaveRecordsSection"><i class="fa-solid fa-file-alt"></i>Leave Records</button>
+                        <button class="btn" data-target="announcementsSection"><i class="fa-solid fa-bullhorn"></i>Announcements</button>
+                        <button class="btn" data-target="roomManagementSection"><i class="fa-solid fa-bed"></i>Room Management</button>
+                        <button class="btn" data-target="reportsSection"><i class="fa-solid fa-chart-line"></i>Reports</button>
+                    </div>
+                    <div id="availabilitySection" class="admin-section active">
+                         <div class="card">
+                            <div class="card-header"><h3><i class="fas fa-door-closed" style="color:var(--warning-color)"></i> On Leave</h3><button class="print-btn" onclick="printOnLeaveList()"><i class="fas fa-print"></i> Print</button></div>
+                            <div class="table-wrapper"><table id="studentsOnLeaveTable"></table></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3><i class="fas fa-door-open" style="color:var(--success-color)"></i> Available in Hostel</h3><button class="print-btn" onclick="printAvailableList()"><i class="fas fa-print"></i> Print</button></div>
+                            <div class="table-wrapper"><table id="availableStudentsTable"></table></div>
+                        </div>
+                    </div>
+                    <div id="manageStudentsSection" class="admin-section">
+                        <div class="card">
+                            <div class="card-header"><h3><i class="fas fa-users"></i> All Students</h3>
+                                <div style="display: flex; gap: 1rem; align-items: center; flex-wrap:wrap;"><input type="text" id="studentSearchInput" placeholder="Search..." style="width: 200px;"><button id="exportStudentsBtn" class="btn btn-outline">Export</button></div>
+                            </div>
+                            <div class="table-wrapper"><table id="allStudentsTable"></table></div>
+                        </div>
+                    </div>
+                    <div id="leaveRecordsSection" class="admin-section">
+                        <div class="card">
+                            <div class="card-header"><h3><i class="fas fa-clipboard-list"></i> Leave History</h3>
+                                <div style="display: flex; gap: 1rem; align-items: center; flex-wrap:wrap;">
+                                    <div class="date-controls"><div class="form-group"><input type="date" id="startDateFilter"></div><div class="form-group"><input type="date" id="endDateFilter"></div></div>
+                                    <button class="btn btn-primary" onclick="applyDateFilter()">Filter</button><button class="btn" onclick="clearDateFilter()">Clear</button>
+                                    <button id="exportLeavesBtn" class="btn btn-outline">Export All</button>
+                                </div>
+                            </div>
+                            <div class="table-wrapper"><table id="allLeaveRecordsTable"></table></div>
+                        </div>
+                    </div>
+                    <div id="announcementsSection" class="admin-section">
+                        <div class="grid-layout">
+                            <div class="card">
+                                <div class="card-header"><h3><i class="fas fa-plus-circle"></i> Create Announcement</h3></div>
+                                <form id="announcementForm">
+                                    <div class="form-group"><input type="text" id="announcementTitle" placeholder="Title" required></div>
+                                    <div class="form-group"><textarea id="announcementContent" placeholder="Content" rows="5" required></textarea></div>
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Post Announcement</button>
+                                </form>
+                            </div>
+                             <div class="card">
+                                <div class="card-header"><h3><i class="fas fa-archive"></i> Past Announcements</h3></div>
+                                <div class="announcement-list" id="pastAnnouncementsList"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="roomManagementSection" class="admin-section">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-bed"></i> Room Management</h3>
+                                <div class="action-buttons">
+                                     <button class="btn btn-danger" id="clearAllRoomsBtn"><i class="fas fa-broom"></i> Clear All Rooms</button>
+                                     <button class="btn btn-primary" id="addRoomBtn"><i class="fas fa-plus"></i> Add New Room</button>
+                                </div>
+                            </div>
+                            <div class="room-grid" id="roomGrid"></div>
+                        </div>
+                    </div>
+                    <div id="reportsSection" class="admin-section">
+                        <div class="report-grid" id="reportGrid"></div>
+                    </div>`;
+                
+                const themeSwitcherHTML = `
+                    <button class="theme-btn theme-light" data-theme="theme-light"></button>
+                    <button class="theme-btn theme-dark" data-theme="theme-dark"></button>
+                    <button class="theme-btn theme-neon" data-theme="theme-neon"></button>
+                    <button class="theme-btn theme-pastel" data-theme="theme-pastel"></button>`;
+                
+                document.querySelectorAll('.theme-switcher').forEach(ts => ts.innerHTML = themeSwitcherHTML);
+            }
+
+            // --- HELPERS & UTILITIES ---
+            const saveState = () => { 
+                localStorage.setItem('students', JSON.stringify(state.students)); 
+                localStorage.setItem('leaves', JSON.stringify(state.leaves));
+                localStorage.setItem('announcements', JSON.stringify(state.announcements));
+                localStorage.setItem('rooms', JSON.stringify(state.rooms));
+            };
+            
+            const navigateTo = (pageId) => document.querySelectorAll('.page').forEach(page => {
+                page.classList.toggle('active', page.id === pageId);
+                if (page.id === pageId && pageId === 'adminPanel' && state.currentUser?.role === 'admin') {
+                    startAdminAutoRefresh();
+                }
+            });
+            
+            const formatDate = (ds) => ds ? new Date(ds).toLocaleString('en-IN', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'N/A';
+            const createButton = (text, className, onClick) => { const btn = document.createElement('button'); btn.innerHTML = text; btn.className = className; btn.onclick = onClick; return btn; };
+            
+            function setTheme(themeName) { document.body.className = themeName; document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.theme === themeName)); localStorage.setItem('theme', themeName); currentTheme = themeName; }
+
+            // --- AUTO-REFRESH LOGIC ---
+            function startAdminAutoRefresh() { stopAdminAutoRefresh(); adminUpdateInterval = setInterval(() => { renderAdminAvailability(); renderAllLeaveRecordsTable(); updateAdminStats(); }, 10000); }
+            function stopAdminAutoRefresh() { if (adminUpdateInterval) { clearInterval(adminUpdateInterval); adminUpdateInterval = null; } }
+            
+            // --- RENDERING FUNCTIONS ---
+            function renderUIForCurrentUser() {
+                if (!state.currentUser) { stopAdminAutoRefresh(); navigateTo('loginPage'); return; }
+                if (state.currentUser.role === 'admin') { navigateTo('adminPanel'); renderAdminDashboard(); } 
+                else { stopAdminAutoRefresh(); navigateTo('studentDashboard'); renderStudentDashboard(); }
+            }
+            
+            function renderStudentDashboard() {
+                if (!state.currentUser) return;
+                const student = state.currentUser;
+                const now = new Date();
+                let greeting;
+                if (now.getHours() < 12) greeting = "Good Morning";
+                else if (now.getHours() < 18) greeting = "Good Afternoon";
+                else greeting = "Good Evening";
+
+                document.getElementById('studentWelcomeMessage').innerHTML = `<div class="student-greeting">${greeting}, <strong>${student.name.split(' ')[0]}!</strong></div>`;
+                
+                handleStudentStatus(); 
+                renderStudentLeaveHistory(); 
+                renderStudentAnnouncements();
+                renderStudentRoomDetails();
+                renderProfilePage();
+                renderCalendar(new Date().getFullYear(), new Date().getMonth());
+            }
+
+            function renderAdminDashboard() { 
+                renderAdminAvailability(); 
+                renderAllStudentsTable(); 
+                renderAllLeaveRecordsTable();
+                renderAdminAnnouncements();
+                renderRoomManagement();
+                renderReports();
+                updateAdminStats();
+            }
+            
+            function renderStudentRoomDetails() {
+                const roomDetailsEl = document.getElementById('studentRoomDetails');
+                const roommatesEl = document.getElementById('studentRoommates');
+                if (!roomDetailsEl || !roommatesEl) return;
+                
+                const student = state.currentUser;
+                const room = state.rooms.find(r => r.occupants.includes(student.rollNumber));
+                
+                if (room) {
+                    roomDetailsEl.innerHTML = `
+                        <p><strong>Room Number:</strong> <span style="font-weight:700; color:var(--primary-color)">${room.number}</span></p>
+                        <p><strong>Current Occupancy:</strong> ${room.occupants.length} / ${room.capacity}</p>
+                    `;
+                    
+                    const roommateRolls = room.occupants.filter(r => r !== student.rollNumber);
+                    if (roommateRolls.length > 0) {
+                        const roommatesListHTML = roommateRolls.map(roll => {
+                            const s = state.students.find(st => st.rollNumber === roll);
+                            return s ? `<div class="roommate-item"><div class="student-avatar" style="width:30px;height:30px;font-size:0.9rem;margin-right:0.5rem;">${getInitials(s.name)}</div> ${s.name}</div>` : '';
+                        }).join('');
+                        roommatesEl.innerHTML = `<div class="roommate-list">${roommatesListHTML}</div>`;
+                    } else {
+                        roommatesEl.innerHTML = '<p>You are the only occupant in this room.</p>';
+                    }
+                } else {
+                    roomDetailsEl.innerHTML = '<p>You have not been assigned a room yet.</p>';
+                    roommatesEl.innerHTML = '<p>No roommates to show.</p>';
+                }
+            }
+
+            function renderRoomManagement() {
+                const roomGrid = document.getElementById('roomGrid');
+                if (!roomGrid) return;
+                
+                roomGrid.innerHTML = state.rooms.sort((a,b) => a.number.localeCompare(b.number)).map(room => {
+                    const occupantsList = room.occupants.map(roll => {
+                        const student = state.students.find(s => s.rollNumber === roll);
+                        return student ? `
+                            <div class="room-occupant">
+                                <div class="student-avatar" style="background-color: hsl(${roll.slice(-3) % 360}, 60%, 50%);">${getInitials(student.name)}</div>
+                                <div>${student.name} <small>(${student.rollNumber})</small></div>
+                            </div>
+                        ` : '';
+                    }).join('');
+                    
+                    return `
+                        <div class="room-card">
+                            <div class="room-header">Room ${room.number}</div>
+                            <div class="room-body">
+                                <p><strong>Capacity:</strong> ${room.occupants.length}/${room.capacity}</p>
+                                <div class="room-occupants">
+                                    ${occupantsList || '<p style="text-align:center; padding-top:1rem; color:var(--text-secondary);">This room is empty.</p>'}
+                                </div>
+                                <div class="room-actions">
+                                    <button class="btn btn-sm btn-outline" onclick="openEditRoomModal('${room.id}')"><i class="fas fa-edit"></i> Manage</button>
+                                    <button class="btn btn-sm btn-primary" onclick="openAssignStudentModal('${room.id}')"><i class="fas fa-user-plus"></i> Assign</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            function renderReports() {
+                const reportGrid = document.getElementById('reportGrid');
+                if (!reportGrid) return;
+                
+                reportGrid.innerHTML = state.reports.map(report => `
+                    <div class="report-card" onclick="generateReport('${report.id}')">
+                        <div class="report-icon"><i class="${report.icon}"></i></div>
+                        <div class="report-title">${report.title}</div>
+                        <div class="report-description">${report.description}</div>
+                    </div>
+                `).join('');
+            }
+            
+            function renderCalendar(year, month) {
+                const calendarGrid = document.querySelector('.calendar-grid');
+                if (!calendarGrid) return;
+
+                while (calendarGrid.children.length > 7) {
+                    calendarGrid.removeChild(calendarGrid.lastChild);
+                }
+
+                const today = new Date();
+                const currentMonthDate = new Date(year, month, 1);
+                
+                document.getElementById('currentMonthYear').textContent = currentMonthDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+                document.getElementById('currentMonthYear').dataset.year = year;
+                document.getElementById('currentMonthYear').dataset.month = month;
+
+                const firstDay = currentMonthDate.getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                
+                const studentLeaves = state.leaves.filter(l => l.rollNumber === state.currentUser.rollNumber);
+
+                for (let i = 0; i < firstDay; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.classList.add('calendar-date', 'other-month');
+                    calendarGrid.appendChild(emptyCell);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateCell = document.createElement('div');
+                    dateCell.classList.add('calendar-date');
+                    dateCell.textContent = day;
+
+                    if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                        dateCell.classList.add('active');
+                    }
+                    
+                    const currentDate = new Date(year, month, day);
+                    const hasLeave = studentLeaves.some(leave => {
+                        const leaveStart = new Date(leave.leaveDate);
+                        const leaveEnd = new Date(leave.returnDate);
+                        return currentDate >= new Date(leaveStart.toDateString()) && currentDate <= new Date(leaveEnd.toDateString());
+                    });
+
+                    if (hasLeave) {
+                        dateCell.classList.add('has-leave');
+                    }
+                    
+                    calendarGrid.appendChild(dateCell);
+                }
+            }
+            
+            function renderProfilePage() {
+                if (!state.currentUser) return;
+                const user = state.currentUser;
+                const elements = {
+                    profileAvatar: getInitials(user.name),
+                    profileName: user.name,
+                    profileRoll: user.rollNumber,
+                    profileDetailName: user.name,
+                    profileDetailPhone: user.phone,
+                    profileDetailBranch: user.branch,
+                    profileDetailSemester: user.semester,
+                    profileDetailRoom: user.roomNumber || 'Not assigned',
+                };
+                for (const [id, value] of Object.entries(elements)) {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = value;
+                }
+            }
+            
+            const getInitials = (name) => {
+                if (!name) return '??';
+                const names = name.split(' ');
+                let initials = names[0].substring(0, 1);
+                if (names.length > 1) {
+                    initials += names[names.length - 1].substring(0, 1);
+                }
+                return initials.toUpperCase();
+            }
+            
+            function handleStudentStatus() { 
+                const notificationArea = document.getElementById('studentNotificationArea'); 
+                notificationArea.innerHTML = ''; 
+                const studentLeaves = state.leaves.filter(l => l.rollNumber === state.currentUser.rollNumber).sort((a, b) => new Date(b.returnDate) - new Date(a.returnDate)); 
+                const activeLeave = studentLeaves.find(l => new Date(l.returnDate) > new Date() && new Date(l.leaveDate) < new Date());
+                const upcomingLeave = studentLeaves.find(l => new Date(l.leaveDate) > new Date());
+                const form = document.getElementById('leaveApplicationForm'); 
+                const formMessage = document.getElementById('leaveFormDisabledMessage');
+                const statusCard = document.getElementById('studentStatusCard');
+
+                const disableForm = (disabled, message) => { 
+                    form.querySelectorAll('input, textarea, button').forEach(el => el.disabled = disabled); 
+                    formMessage.style.display = disabled ? 'block' : 'none'; 
+                    if (disabled) formMessage.innerHTML = message; 
+                }; 
+                
+                if (activeLeave) { 
+                    disableForm(true, `You have an active leave request. You can update it from your Leave History.`);
+                    statusCard.className = 'card student-status-card status-card-big on-leave';
+                    statusCard.innerHTML = `<div class="icon"><i class="fas fa-user-clock"></i></div><h3>Currently On Leave</h3><p>Expected return: ${formatDate(activeLeave.returnDate)}</p>`;
+                } else { 
+                    disableForm(false, '');
+                    statusCard.className = 'card student-status-card status-card-big available';
+                    statusCard.innerHTML = `<div class="icon"><i class="fas fa-user-check"></i></div><h3>You are in the Hostel</h3><p>Stay safe and follow the guidelines.</p>`;
+                    
+                    if (upcomingLeave) {
+                        notificationArea.innerHTML = `<div class="notification-bar" style="background-color: color-mix(in srgb, var(--info-color) 20%, var(--bg-card)); border-color: var(--info-color);"><span>You have an upcoming leave scheduled on ${formatDate(upcomingLeave.leaveDate)}.</span><button onclick="window.dismissNotification('${upcomingLeave.id}')">×</button></div>`; 
+                    } else {
+                        const latestLeave = studentLeaves[0]; 
+                        if (latestLeave && new Date(latestLeave.returnDate) < new Date() && !state.dismissedNotifications.includes(latestLeave.id)) { 
+                            notificationArea.innerHTML = `<div class="notification-bar"><span>Welcome back! Your last leave period has ended.</span><button onclick="window.dismissNotification('${latestLeave.id}')">×</button></div>`; 
+                        }
+                    }
+                } 
+            }
+            
+            window.dismissNotification = (leaveId) => { state.dismissedNotifications.push(leaveId); sessionStorage.setItem('dismissedNotifications', JSON.stringify(state.dismissedNotifications)); document.getElementById('studentNotificationArea').innerHTML = ''; };
+            
+            function renderStudentLeaveHistory() { 
+                const table = document.getElementById('studentLeaveHistoryTable'); 
+                table.innerHTML = `<thead><tr><th>Leave Date</th><th>Return</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody>`; 
+                const studentLeaves = state.leaves.filter(l => l.rollNumber === state.currentUser.rollNumber).sort((a, b) => new Date(b.leaveDate) - new Date(a.leaveDate)); 
+                let tbodyHTML = studentLeaves.map(leave => {
+                    const now = new Date();
+                    const leaveDate = new Date(leave.leaveDate);
+                    const returnDate = new Date(leave.returnDate);
+                    let status, statusClass, actions = '';
+
+                    if (now >= leaveDate && now <= returnDate) {
+                        status = 'On Leave'; statusClass = 'status-on-leave';
+                        actions = `<button class="action-btn" onclick="window.openUpdateReturnModal('${leave.id}')" title="Update">✏️</button><button class="action-btn" onclick="printLeave('${leave.id}')" title="Print">🖨️</button>`;
+                    } else if (now > returnDate) {
+                        status = 'Returned'; statusClass = 'status-returned';
+                        actions = `<button class="action-btn" onclick="printLeave('${leave.id}')" title="Print">🖨️</button>`;
+                    } else {
+                        status = 'Upcoming'; statusClass = 'status-pending';
+                        actions = `<button class="action-btn" onclick="window.openUpdateReturnModal('${leave.id}')" title="Edit">✏️</button><button class="action-btn" onclick="printLeave('${leave.id}')" title="Print">🖨️</button>`;
+                    }
+
+                    return `<tr><td>${formatDate(leave.leaveDate)}</td><td>${formatDate(leave.returnDate)}</td><td><span class="${statusClass}">${status}</span></td>
+                            <td><div class="action-buttons">${actions}</div></td></tr>`;
+                }).join(''); 
+                table.querySelector('tbody').innerHTML = tbodyHTML || `<tr><td colspan="4" style="text-align:center;">No leave history found.</td></tr>`; 
+            }
+            
+            function renderAdminAvailability() {
+                const onLeaveTable = document.getElementById('studentsOnLeaveTable');
+                onLeaveTable.innerHTML = `<thead><tr><th>Student Details</th><th>Room No.</th><th>Return Date</th><th>Action</th></tr></thead><tbody></tbody>`;
+                const availableTable = document.getElementById('availableStudentsTable');
+                availableTable.innerHTML = `<thead><tr><th>Student Details</th><th>Branch</th><th>Room No.</th></tr></thead><tbody></tbody>`;
+
+                const onLeaveRolls = new Set(state.leaves.filter(l => new Date(l.returnDate) > new Date()).map(l => l.rollNumber));
+                let onLeaveHTML = '', availableHTML = '';
+
+                state.students.filter(s => s.role === 'student').forEach(student => {
+                    const studentCellHTML = `<div class="student-info-cell"><div class="student-avatar" style="background-color: hsl(${student.rollNumber.slice(-3) % 360}, 60%, 50%);">${getInitials(student.name)}</div><div class="student-info-details"><span class="name">${student.name}</span><span class="roll">${student.rollNumber}</span></div></div>`;
+                    if (onLeaveRolls.has(student.rollNumber)) {
+                        const leave = state.leaves.find(l => l.rollNumber === student.rollNumber && new Date(l.returnDate) > new Date());
+                        onLeaveHTML += `<tr><td>${studentCellHTML}</td><td>${student.roomNumber || 'N/A'}</td><td>${formatDate(leave.returnDate)}</td><td><button class="btn btn-sm btn-primary" onclick="markAsReturned('${leave.id}')">Mark Returned</button></td></tr>`;
+                    } else {
+                        availableHTML += `<tr><td>${studentCellHTML}</td><td>${student.branch}</td><td>${student.roomNumber || 'N/A'}</td></tr>`;
+                    }
+                });
+                onLeaveTable.querySelector('tbody').innerHTML = onLeaveHTML || `<tr><td colspan="4" style="text-align:center;">No students on leave.</td></tr>`;
+                availableTable.querySelector('tbody').innerHTML = availableHTML || `<tr><td colspan="3" style="text-align:center;">No students available.</td></tr>`;
+            }
+            
+            function renderAllStudentsTable(searchTerm = '') { 
+                const table = document.getElementById('allStudentsTable'); 
+                table.innerHTML = `<thead><tr><th>Name</th><th>Roll No</th><th>Phone</th><th>Branch</th><th>Room No.</th><th>Actions</th></tr></thead><tbody></tbody>`; 
+                const filtered = state.students.filter(s => s.role === 'student' && (s.name.toLowerCase().includes(searchTerm.toLowerCase()) || s.rollNumber.toLowerCase().includes(searchTerm.toLowerCase()))); 
+                table.querySelector('tbody').innerHTML = filtered.map(s => `<tr><td>${s.name}</td><td>${s.rollNumber}</td><td>${s.phone}</td><td>${s.branch}</td><td>${s.roomNumber || 'N/A'}</td><td><div class="action-buttons"><button class="action-btn" onclick="window.openEditStudentModal('${s.rollNumber}')" title="Edit">✏️</button><button class="action-btn" onclick="window.openDeleteStudentModal('${s.rollNumber}')" title="Delete">🗑️</button></div></td></tr>`).join(''); 
+            }
+            
+            function renderAllLeaveRecordsTable() {
+                const table = document.getElementById('allLeaveRecordsTable');
+                if (!table) return;
+                table.innerHTML = `<thead><tr><th>Student</th><th>Roll No</th><th>Leave Date</th><th>Return Date</th><th>Status</th></tr></thead><tbody></tbody>`;
+                const startDate = document.getElementById('startDateFilter')?.value; const endDate = document.getElementById('endDateFilter')?.value;
+                let filteredLeaves = [...state.leaves];
+                if (startDate) { filteredLeaves = filteredLeaves.filter(l => new Date(l.leaveDate) >= new Date(startDate)); }
+                if (endDate) { filteredLeaves = filteredLeaves.filter(l => new Date(l.leaveDate) <= new Date(endDate + 'T23:59:59')); }
+                filteredLeaves = filteredLeaves.sort((a,b) => new Date(b.leaveDate) - new Date(a.leaveDate));
+                const tbodyHTML = filteredLeaves.map(l => { const student = state.students.find(s => s.rollNumber === l.rollNumber); const isReturned = new Date() >= new Date(l.returnDate); const statusText = isReturned ? 'Returned' : 'On Leave'; const statusClass = isReturned ? 'status-returned' : 'status-on-leave'; return `<tr><td>${student ? student.name : 'N/A'}</td><td>${l.rollNumber}</td><td>${formatDate(l.leaveDate)}</td><td>${formatDate(l.returnDate)}</td><td><span class="${statusClass}">${statusText}</span></td></tr>`; }).join('');
+                table.querySelector('tbody').innerHTML = tbodyHTML || `<tr><td colspan="5" style="text-align:center;">No leave records found.</td></tr>`;
+            }
+
+            function renderAdminAnnouncements() {
+                const list = document.getElementById('pastAnnouncementsList');
+                if (!list) return;
+                list.innerHTML = state.announcements.length > 0 
+                    ? [...state.announcements].reverse().map(a => `<div class="announcement-item"><h4>${a.title}</h4><p>${a.content}</p><div class="timestamp">Posted: ${formatDate(a.timestamp)}</div></div>`).join('')
+                    : '<p>No announcements yet.</p>';
+            }
+            
+            function renderStudentAnnouncements() {
+                const area = document.getElementById('studentAnnouncementArea');
+                if(!area || state.announcements.length === 0) { area.innerHTML = ''; return; }
+                const latest = state.announcements[state.announcements.length - 1];
+                area.innerHTML = `<div class="card"><div class="card-header"><h3><i class="fas fa-bullhorn" style="color:var(--announcement-color)"></i> Latest Announcement</h3></div><div class="announcement-item" style="border: none; padding:0;"><h4>${latest.title}</h4><p>${latest.content}</p><div class="timestamp">Posted: ${formatDate(latest.timestamp)}</div></div></div>`;
+            }
+            
+            function updateAdminStats() {
+                const totalStudents = state.students.filter(s => s.role === 'student').length;
+                const onLeaveCount = new Set(state.leaves.filter(l => new Date(l.returnDate) > new Date()).map(l => l.rollNumber)).size;
+                const availableCount = totalStudents - onLeaveCount;
+                const pendingLeaves = state.leaves.filter(l => l.status === 'pending').length;
+                const totalCapacity = state.rooms.reduce((sum, room) => sum + room.capacity, 0);
+                const totalOccupants = state.students.filter(s => s.roomNumber).length;
+                const occupancyRate = totalCapacity > 0 ? Math.round((totalOccupants / totalCapacity) * 100) : 0;
+                
+                document.querySelector('#totalStudents + .stat-value').textContent = totalStudents;
+                document.querySelector('#onLeaveCount + .stat-value').textContent = onLeaveCount;
+                document.querySelector('#availableCount + .stat-value').textContent = availableCount;
+                document.querySelector('#pendingLeaves + .stat-value').textContent = pendingLeaves;
+                document.querySelector('#roomOccupancy + .stat-value').textContent = `${occupancyRate}%`;
+            }
+            
+            // --- MODAL FUNCTIONS & EVENT LISTENERS ---
+            const modal = document.getElementById('universalModal'), modalTitle = document.getElementById('modalTitle'), modalBody = document.getElementById('modalBody'), modalFooter = document.getElementById('modalFooter');
+            function openModal(title, body, footer) { modalTitle.textContent = title; modalBody.innerHTML = body; modalFooter.innerHTML = ''; footer.forEach(btn => modalFooter.appendChild(btn)); modal.classList.add('active'); }
+            function closeModal() { modal.classList.remove('active'); }
+            
+            window.openUpdateReturnModal = (leaveId) => { const leave = state.leaves.find(l => l.id === leaveId); const body = `<div class="form-group"><label>Current return date: ${formatDate(leave.returnDate)}</label></div><div class="form-group"><label>New Return Date & Time:</label><input type="datetime-local" id="newReturnDate" value="${leave.returnDate.substring(0, 16)}"></div>`; const saveBtn = createButton('Save Changes', 'btn btn-primary', () => { const newDate = document.getElementById('newReturnDate').value; if (newDate && new Date(newDate) > new Date(leave.leaveDate)) { leave.returnDate = newDate; saveState(); renderStudentDashboard(); closeModal(); } else { alert('Invalid date!'); } }); openModal("Update Return Date", body, [createButton('Cancel', 'btn', closeModal), saveBtn]); };
+            window.openDeleteStudentModal = (rollNumber) => { const student = state.students.find(s => s.rollNumber === rollNumber); const body = `<p>Are you sure you want to delete <strong>${student.name} (${student.rollNumber})</strong>? This is irreversible and will delete all related leave records.</p>`; const deleteBtn = createButton('Yes, Delete', 'btn btn-danger', () => { state.students = state.students.filter(s => s.rollNumber !== rollNumber); state.leaves = state.leaves.filter(l => l.rollNumber !== rollNumber); state.rooms.forEach(r => r.occupants = r.occupants.filter(o => o !== rollNumber)); saveState(); renderAdminDashboard(); closeModal(); }); openModal("Confirm Deletion", body, [createButton('Cancel', 'btn', closeModal), deleteBtn]); };
+            window.openEditStudentModal = (rollNumber) => { const student = state.students.find(s => s.rollNumber === rollNumber); const body = `<form id="editStudentForm"><div class="form-group"><span class="input-icon">👤</span><input type="text" id="editName" value="${student.name}" required></div><div class="form-group"><span class="input-icon">🎓</span><input type="text" id="editRollNumber" value="${student.rollNumber}" required></div><div class="form-group"><span class="input-icon">📱</span><input type="tel" id="editPhone" value="${student.phone}" required></div><div class="form-group"><span class="input-icon">🏛️</span><input type="text" id="editBranch" value="${student.branch}" required></div><div class="form-group"><span class="input-icon">📚</span><input type="text" id="editSemester" value="${student.semester}" required></div><div class="form-group"><span class="input-icon">🚪</span><input type="text" id="editRoomNumber" value="${student.roomNumber || ''}" disabled></div></form>`; const saveBtn = createButton('Save Changes', 'btn btn-primary', () => { const updatedStudent = { ...student, name: document.getElementById('editName').value, rollNumber: document.getElementById('editRollNumber').value, phone: document.getElementById('editPhone').value, branch: document.getElementById('editBranch').value, semester: document.getElementById('editSemester').value }; const index = state.students.findIndex(s => s.rollNumber === student.rollNumber); if (index !== -1) { state.students[index] = updatedStudent; saveState(); renderAdminDashboard(); closeModal(); alert('Student details updated successfully!'); } }); openModal("Edit Student Details", body, [createButton('Cancel', 'btn', closeModal), saveBtn]); };
+            window.markAsReturned = (leaveId) => { const leave = state.leaves.find(l => l.id === leaveId); if (leave) { leave.returnDate = new Date().toISOString().slice(0, 16); saveState(); renderAdminAvailability(); updateAdminStats(); alert('Student marked as returned successfully!'); } };
+            window.setToday = (elementId) => { const now = new Date(); const todayStr = now.toISOString().slice(0, 16); document.getElementById(elementId).value = todayStr; };
+            
+            window.openEditRoomModal = (roomId) => {
+                const room = state.rooms.find(r => r.id === roomId);
+                let occupantsHTML = room.occupants.map(roll => {
+                    const student = state.students.find(s => s.rollNumber === roll);
+                    return student ? `
+                        <div class="room-occupant" style="justify-content:space-between; align-items:center;">
+                            <div style="display:flex; align-items:center; gap:0.5rem;">
+                                <div class="student-avatar" style="width:30px; height:30px; font-size:0.8rem; background-color: hsl(${roll.slice(-3) % 360}, 60%, 50%);">${getInitials(student.name)}</div>
+                                <span>${student.name} (${student.rollNumber})</span>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-outline" onclick="openSwapStudentModal('${room.id}','${roll}')" title="Swap Student"><i class="fas fa-exchange-alt"></i> Swap</button>
+                                <button class="btn btn-sm btn-danger" onclick="removeStudentFromRoom('${room.id}', '${roll}')" title="Remove from Room"><i class="fas fa-user-minus"></i></button>
+                            </div>
+                        </div>
+                    ` : '';
+                }).join('');
+
+                const body = `
+                    <form id="editRoomForm">
+                        <div class="form-group"><label>Room Number</label><input type="text" id="editRoomNumber" value="${room.number}" required></div>
+                        <div class="form-group"><label>Capacity</label><input type="number" id="editRoomCapacity" value="${room.capacity}" min="1" required></div>
+                    </form>
+                    <hr style="margin: 1.5rem 0;">
+                    <h4>Occupants</h4>
+                    ${occupantsHTML || '<p>This room is empty.</p>'}`;
+
+                const saveBtn = createButton('Save Changes', 'btn btn-primary', () => {
+                    const number = document.getElementById('editRoomNumber').value; const capacity = parseInt(document.getElementById('editRoomCapacity').value, 10);
+                    if (!number || capacity <= 0 || capacity < room.occupants.length) { alert('Invalid details. Capacity cannot be less than current occupants.'); return; }
+                    room.number = number; room.capacity = capacity;
+                    saveState(); renderRoomManagement(); closeModal();
+                });
+                
+                openModal(`Manage Room ${room.number}`, body, [createButton('Done', 'btn', closeModal), saveBtn]);
+            };
+
+            window.removeStudentFromRoom = (roomId, rollNumber) => {
+                if (confirm(`Are you sure you want to remove this student from the room?`)) {
+                    const room = state.rooms.find(r => r.id === roomId);
+                    const student = state.students.find(s => s.rollNumber === rollNumber);
+
+                    if (room && student) {
+                        room.occupants = room.occupants.filter(occupantRoll => occupantRoll !== rollNumber);
+                        student.roomNumber = null;
+                        saveState();
+                        renderAdminDashboard();
+                        closeModal(); 
+                        openEditRoomModal(roomId); 
+                        alert(`${student.name} has been removed from Room ${room.number}.`);
+                    }
+                }
+            };
+            
+            window.openAssignStudentModal = (roomId) => {
+                const room = state.rooms.find(r => r.id === roomId);
+                if (room.occupants.length >= room.capacity) { alert(`Room ${room.number} is already full.`); return; }
+                const body = `
+                    <p>Search for a student to assign to Room ${room.number}. Assigning will move them from their current room if they are already assigned one.</p>
+                    <div class="form-group">
+                        <span class="input-icon"><i class="fas fa-search"></i></span>
+                        <input type="text" id="assignStudentSearch" placeholder="Search by name or roll number...">
+                    </div>
+                    <div id="assignSearchResults" class="search-results-list"></div>`;
+                openModal(`Assign Student to Room ${room.number}`, body, [createButton('Cancel', 'btn', closeModal)]);
+                
+                const searchInput = document.getElementById('assignStudentSearch');
+                const resultsEl = document.getElementById('assignSearchResults');
+                searchInput.oninput = (e) => {
+                    const term = e.target.value.toLowerCase();
+                    if(term.length < 2) { resultsEl.innerHTML = ''; return; }
+                    const results = state.students.filter(s => s.role==='student' && (s.name.toLowerCase().includes(term) || s.rollNumber.toLowerCase().includes(term)));
+                    resultsEl.innerHTML = results.map(s => `<div class="search-result-item" data-roll="${s.rollNumber}">${s.name} (${s.rollNumber}) - ${s.roomNumber ? 'Room ' + s.roomNumber : 'Unassigned'}</div>`).join('');
+                };
+
+                resultsEl.onclick = (e) => {
+                    const target = e.target.closest('.search-result-item');
+                    if(target) {
+                        const rollNumber = target.dataset.roll;
+                        const studentToAssign = state.students.find(s => s.rollNumber === rollNumber);
+                        
+                        // Remove from old room if exists
+                        const oldRoom = state.rooms.find(r => r.occupants.includes(rollNumber));
+                        if(oldRoom) {
+                            oldRoom.occupants = oldRoom.occupants.filter(o => o !== rollNumber);
+                        }
+
+                        // Add to new room
+                        room.occupants.push(rollNumber);
+                        studentToAssign.roomNumber = room.number;
+
+                        saveState();
+                        renderAdminDashboard();
+                        closeModal();
+                        alert(`${studentToAssign.name} has been assigned to Room ${room.number}.`);
+                    }
+                }
+            };
+
+            window.openSwapStudentModal = (sourceRoomId, student1Roll) => {
+                const student1 = state.students.find(s => s.rollNumber === student1Roll);
+                const body = `
+                    <p>Select a student to swap with <strong>${student1.name}</strong>.</p>
+                     <div class="form-group">
+                        <span class="input-icon"><i class="fas fa-search"></i></span>
+                        <input type="text" id="swapStudentSearch" placeholder="Search for another student...">
+                    </div>
+                    <div id="swapSearchResults" class="search-results-list"></div>`;
+                openModal(`Swap ${student1.name}`, body, [createButton('Cancel', 'btn', closeModal)]);
+
+                const searchInput = document.getElementById('swapStudentSearch');
+                const resultsEl = document.getElementById('swapSearchResults');
+                searchInput.oninput = (e) => {
+                    const term = e.target.value.toLowerCase();
+                    if(term.length < 2) { resultsEl.innerHTML = ''; return; }
+                    const results = state.students.filter(s => s.role==='student' && s.rollNumber !== student1Roll && (s.name.toLowerCase().includes(term) || s.rollNumber.toLowerCase().includes(term)));
+                    resultsEl.innerHTML = results.map(s => `<div class="search-result-item" data-roll="${s.rollNumber}">${s.name} (${s.rollNumber}) - Room ${s.roomNumber || 'N/A'}</div>`).join('');
+                };
+
+                resultsEl.onclick = (e) => {
+                    const target = e.target.closest('.search-result-item');
+                    if(target) {
+                        const student2Roll = target.dataset.roll;
+                        const student2 = state.students.find(s => s.rollNumber === student2Roll);
+                        const sourceRoom = state.rooms.find(r => r.id === sourceRoomId);
+                        const destRoom = state.rooms.find(r => r.occupants.includes(student2Roll));
+                        
+                        if(!confirm(`Swap ${student1.name} (Room ${sourceRoom.number}) with ${student2.name} (Room ${destRoom ? destRoom.number : 'N/A'})?`)) return;
+
+                        // Swap logic
+                        sourceRoom.occupants = sourceRoom.occupants.filter(o => o !== student1Roll);
+                        student1.roomNumber = destRoom ? destRoom.number : null;
+                        
+                        if(destRoom) {
+                            destRoom.occupants = destRoom.occupants.filter(o => o !== student2Roll);
+                            destRoom.occupants.push(student1Roll);
+                        }
+                        
+                        sourceRoom.occupants.push(student2Roll);
+                        student2.roomNumber = sourceRoom.number;
+
+                        saveState();
+                        renderAdminDashboard();
+                        closeModal();
+                    }
+                }
+            };
+            
+            function generatePrintableHTML(title, content) { return `<html><head><title>${title}</title><style>body{font-family:'Poppins',sans-serif;padding:2rem;color:#333}h1{color:#6366f1;text-align:center;margin-bottom:0.5rem}p{text-align:center;margin-top:0;color:#6b7280}table{width:100%;border-collapse:collapse;margin-top:2rem}th,td{border:1px solid #e5e7eb;padding:.8rem;text-align:left}thead{background-color:#f9fafb}footer{text-align:center;margin-top:2rem;font-size:.8rem;color:#9ca3af}</style></head><body><h1>${title}</h1><p>Generated on ${new Date().toLocaleString()}</p>${content}<footer>Hostel Leave Management Pro</footer></body></html>`; }
+            
+            window.printStudentLeaveHistory = () => { const s = state.currentUser; const leaves = state.leaves.filter(l => l.rollNumber === s.rollNumber).sort((a,b)=>new Date(b.leaveDate) - new Date(a.leaveDate)); const table = `<table><thead><tr><th>Leave Date</th><th>Return Date</th><th>Status</th><th>Reason</th></tr></thead><tbody>${leaves.map(l => `<tr><td>${formatDate(l.leaveDate)}</td><td>${formatDate(l.returnDate)}</td><td>${new Date(l.returnDate) > new Date() ? 'On Leave' : 'Returned'}</td><td>${l.reason||'-'}</td></tr>`).join('')}</tbody></table>`; const win = window.open('', '_blank'); win.document.write(generatePrintableHTML(`Leave History - ${s.name}`, table)); win.document.close(); win.print(); };
+            window.printOnLeaveList = () => { const onLeave = state.leaves.filter(l => new Date(l.returnDate) > new Date()).map(l => ({...l, student: state.students.find(s=>s.rollNumber === l.rollNumber)})).filter(i=>i.student); const table = `<table><thead><tr><th>Name</th><th>Roll No</th><th>Room</th><th>Return Date</th><th>Reason</th></tr></thead><tbody>${onLeave.map(l=>`<tr><td>${l.student.name}</td><td>${l.student.rollNumber}</td><td>${l.student.roomNumber||'N/A'}</td><td>${formatDate(l.returnDate)}</td><td>${l.reason||'-'}</td></tr>`).join('')}</tbody></table>`; const win = window.open('', '_blank'); win.document.write(generatePrintableHTML('Students Currently On Leave', table)); win.document.close(); win.print();};
+            window.printAvailableList = () => { const onLeaveRolls = new Set(state.leaves.filter(l=>new Date(l.returnDate)>new Date()).map(l=>l.rollNumber)); const available = state.students.filter(s=>s.role==='student'&&!onLeaveRolls.has(s.rollNumber)); const table = `<table><thead><tr><th>Name</th><th>Roll No</th><th>Branch</th><th>Room</th></tr></thead><tbody>${available.map(s=>`<tr><td>${s.name}</td><td>${s.rollNumber}</td><td>${s.branch}</td><td>${s.roomNumber||'N/A'}</td></tr>`).join('')}</tbody></table>`; const win = window.open('', '_blank'); win.document.write(generatePrintableHTML('Students Available in Hostel', table)); win.document.close(); win.print();};
+            window.printLeave = (leaveId) => { const leave = state.leaves.find(l => l.id === leaveId); if (!leave) return; const student = state.students.find(s => s.rollNumber === leave.rollNumber); const content = `<table><tr><td><strong>Student Name</strong></td><td>${student.name}</td></tr><tr><td><strong>Roll Number</strong></td><td>${student.rollNumber}</td></tr><tr><td><strong>Leave Date</strong></td><td>${formatDate(leave.leaveDate)}</td></tr><tr><td><strong>Return Date</strong></td><td>${formatDate(leave.returnDate)}</td></tr><tr><td><strong>Reason</strong></td><td>${leave.reason || 'Not provided'}</td></tr></table>`; const win = window.open('', '_blank'); win.document.write(generatePrintableHTML(`Leave Pass - ${student.name}`, content)); win.document.close(); win.print();};
+            
+            function openClearAllRoomsModal() {
+                const body = `<p>Are you sure you want to clear all room assignments? All students will be marked as unassigned. This action cannot be undone.</p>`;
+                const confirmBtn = createButton('Yes, Clear All', 'btn btn-danger', () => {
+                    state.rooms.forEach(room => { room.occupants = []; });
+                    state.students.forEach(student => { if(student.role === 'student'){ student.roomNumber = null; } });
+                    saveState();
+                    renderAdminDashboard();
+                    closeModal();
+                    alert('All room assignments have been cleared.');
+                });
+                openModal("Confirm Clearing All Rooms", body, [createButton('Cancel', 'btn', closeModal), confirmBtn]);
+            }
+
+            function setupEventListeners() {
+                const devCard = document.getElementById('developerCard');
+                if (devCard) {
+                    devCard.addEventListener('mousemove', e => {
+                        const rect = devCard.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; const { width, height } = rect; const rotateX = (y / height - 0.5) * -20; const rotateY = (x / width - 0.5) * 20; devCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                    });
+                    devCard.addEventListener('mouseleave', () => { devCard.style.transform = 'rotateX(0) rotateY(0)'; });
+                }
+                document.querySelectorAll('.refresh-btn').forEach(btn => btn.addEventListener('click', () => location.reload()));
+                document.getElementById('studentRefreshBtn')?.addEventListener('click', () => { renderStudentDashboard(); alert('Dashboard refreshed!'); });
+                document.getElementById('adminRefreshBtn')?.addEventListener('click', () => { renderAdminDashboard(); alert('Admin dashboard refreshed!'); });
+                
+                document.body.addEventListener('click', (e) => {
+                    const target = e.target;
+                    const closest = (selector) => target.closest(selector);
+
+                    if (target.id === 'showSignUpBtn') navigateTo('signUpPage');
+                    else if (target.id === 'showLoginBtn') navigateTo('loginPage');
+                    else if (target.id === 'modalCloseBtn' || target.matches('.modal-overlay')) closeModal();
+                    else if (closest('.theme-btn')) setTheme(closest('.theme-btn').dataset.theme);
+                    else if (target.id === 'studentLogoutBtn' || target.id === 'adminLogoutBtn') { if(confirm('Are you sure you want to logout?')) { sessionStorage.clear(); state.currentUser = null; stopAdminAutoRefresh(); navigateTo('loginPage'); } }
+                    else if (closest('.admin-nav-buttons .btn')) { const btn = closest('.admin-nav-buttons .btn'); const targetId = btn.dataset.target; document.querySelectorAll('.admin-section').forEach(s => s.classList.toggle('active', s.id === targetId)); document.querySelectorAll('.admin-nav-buttons .btn').forEach(b => b.classList.toggle('active', b === btn)); }
+                    else if (target.id === 'exportStudentsBtn') { downloadCSV(state.students.filter(s => s.role === 'student').map(({ name, rollNumber, phone, branch, semester, roomNumber }) => ({ name, rollNumber, phone, branch, semester, roomNumber })), 'students.csv'); }
+                    else if (target.id === 'exportLeavesBtn') { downloadCSV(state.leaves.map(l => { const s = state.students.find(s => s.rollNumber === l.rollNumber); return { studentName: s ? s.name : 'N/A', rollNumber: l.rollNumber, leaveDate: formatDate(l.leaveDate), returnDate: formatDate(l.returnDate), reason: l.reason, status: new Date() < new Date(l.returnDate) ? 'On Leave' : 'Returned' }; }), 'all_leaves.csv'); }
+                    else if (target.id === 'forgotPasswordBtn') handleForgotPassword();
+                    else if (target.id === 'adminResetPasswordBtn') handleAdminPasswordReset();
+                    else if (target.id === 'contactBtn') { const body = `<div class="contact-modal-content"><h3 style="text-align:center;margin-bottom:1.5rem;color:var(--primary-color)">Contact Information</h3><div class="contact-info"><div class="contact-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div class="contact-details"><div class="contact-label">Email</div><div class="contact-value">shaansinghagnihotry@gmail.com</div></div></div><div class="contact-item"><div class="contact-icon"><i class="fas fa-phone"></i></div><div class="contact-details"><div class="contact-label">Phone</div><div class="contact-value">+91 9508382292</div></div></div><div class="contact-item"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div class="contact-details"><div class="contact-label">Office</div><div class="contact-value">GEC BUXAR , BUXAR</div></div></div></div></div>`; openModal('Contact Developer', body, [createButton('Close', 'btn', closeModal)]); }
+                    else if (target.id === 'addRoomBtn') openAddRoomModal();
+                    else if (target.id === 'clearAllRoomsBtn') openClearAllRoomsModal();
+                    else if (target.id === 'editProfileBtn') openEditProfileModal();
+                    else if (target.id === 'changePasswordBtn') openChangePasswordModal();
+                    else if (closest('.tab')) {
+                        const tab = closest('.tab');
+                        const targetId = tab.dataset.target;
+                        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+                        document.querySelectorAll('.tab-content').forEach(content => content.classList.toggle('active', content.id === targetId));
+                    }
+                    else if(target.id === 'prevMonth' || target.id === 'nextMonth') {
+                        const calendarHeader = document.getElementById('currentMonthYear');
+                        let year = parseInt(calendarHeader.dataset.year);
+                        let month = parseInt(calendarHeader.dataset.month);
+                        if(target.id === 'prevMonth') month--; else month++;
+                        const newDate = new Date(year, month);
+                        renderCalendar(newDate.getFullYear(), newDate.getMonth());
+                    }
+                    else if (target.id === 'quickViewProfile') { document.querySelector('.tab[data-target="profileContent"]').click(); }
+                    else if (target.id === 'quickViewHistory') { document.querySelector('.student-leave-history').scrollIntoView({ behavior: 'smooth' }); }
+                    else if (target.id === 'quickApplyLeave') { document.querySelector('.student-leave-form').scrollIntoView({ behavior: 'smooth' }); }
+                    else if (target.id === 'fabHelp') openHelpModal();
+                });
+                
+                document.body.addEventListener('input', (e) => { if (e.target.id === 'studentSearchInput') renderAllStudentsTable(e.target.value); });
+                
+                document.body.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (e.target.id === 'loginForm') { const u = document.getElementById('loginUsername').value, p = document.getElementById('loginPassword').value; const user = state.students.find(s => (s.rollNumber === u || s.phone === u) && s.password === p); if (user) { state.currentUser = user; sessionStorage.setItem('currentUser', JSON.stringify(user)); if (document.getElementById('rememberMe').checked) { localStorage.setItem('rememberedUser', JSON.stringify({username: u, password: p})); } if (user.role === 'admin') { startAdminAutoRefresh(); } renderUIForCurrentUser(); } else { alert('Invalid credentials.'); } }
+                    else if (e.target.id === 'signUpForm') { const newStudent = { name: document.getElementById('signUpName').value, rollNumber: document.getElementById('signUpRollNumber').value, phone: document.getElementById('signUpPhone').value, branch: document.getElementById('signUpBranch').value, semester: document.getElementById('signUpSemester').value, roomNumber: null, petName: document.getElementById('signUpPetName').value.toLowerCase().trim(), password: document.getElementById('signUpPassword').value, role: 'student' }; if (state.students.some(s => s.rollNumber === newStudent.rollNumber)) { alert('This Roll Number is already registered.'); return; } state.students.push(newStudent); saveState(); alert('Sign up successful! Please log in.'); navigateTo('loginPage'); }
+                    else if (e.target.id === 'leaveApplicationForm') { const ld = document.getElementById('leaveDate').value, rd = document.getElementById('returnDate').value; if (!ld || !rd || new Date(rd) <= new Date(ld)) { alert('Return date must be after the leave date.'); return; } state.leaves.push({ id: `leave_${Date.now()}`, rollNumber: state.currentUser.rollNumber, leaveDate: ld, returnDate: rd, reason: document.getElementById('leaveReason').value, status: 'approved'}); saveState(); alert('Leave application submitted successfully!'); e.target.reset(); renderStudentDashboard(); }
+                    else if (e.target.id === 'announcementForm') { const title = document.getElementById('announcementTitle').value, content = document.getElementById('announcementContent').value; state.announcements.push({ id: `anno_${Date.now()}`, title, content, timestamp: new Date().toISOString() }); saveState(); alert('Announcement posted!'); e.target.reset(); renderAdminAnnouncements(); }
+                });
+            }
+            
+            function openAddRoomModal() {
+                const body = `<form id="addRoomForm"><div class="form-group"><input type="text" id="newRoomNumber" placeholder="Room Number" required></div><div class="form-group"><input type="number" id="newRoomCapacity" placeholder="Capacity" min="1" required></div></form>`;
+                const addBtn = createButton('Add Room', 'btn btn-primary', () => {
+                    const number = document.getElementById('newRoomNumber').value; const capacity = parseInt(document.getElementById('newRoomCapacity').value, 10);
+                    if (!number || capacity <= 0) { alert('Please enter valid room details'); return; }
+                    if (state.rooms.some(r => r.number === number)) { alert('A room with this number already exists.'); return; }
+                    state.rooms.push({ id: `room_${Date.now()}`, number: number, capacity: capacity, occupants: [] });
+                    saveState(); renderRoomManagement(); closeModal();
+                });
+                openModal("Add New Room", body, [createButton('Cancel', 'btn', closeModal), addBtn]);
+            }
+            
+            function openEditProfileModal() {
+                const user = state.currentUser;
+                const body = `<form id="editProfileForm"><div class="form-group"><label>Full Name</label><input type="text" id="editProfileName" value="${user.name}" required></div><div class="form-group"><label>Phone</label><input type="tel" id="editProfilePhone" value="${user.phone}" required></div></form>`;
+                const saveBtn = createButton('Save Changes', 'btn btn-primary', () => {
+                    user.name = document.getElementById('editProfileName').value; user.phone = document.getElementById('editProfilePhone').value;
+                    saveState(); renderProfilePage(); renderStudentDashboard(); closeModal(); alert('Profile updated successfully!');
+                });
+                openModal("Edit Personal Details", body, [createButton('Cancel', 'btn', closeModal), saveBtn]);
+            }
+            
+            function openChangePasswordModal() {
+                const body = `<form id="changePasswordForm"><div class="form-group"><input type="password" id="currentPassword" placeholder="Current Password" required></div><div class="form-group"><input type="password" id="newPassword" placeholder="New Password" required></div><div class="form-group"><input type="password" id="confirmNewPassword" placeholder="Confirm New Password" required></div></form>`;
+                const changeBtn = createButton('Change Password', 'btn btn-primary', () => {
+                    const current = document.getElementById('currentPassword').value; const newPass = document.getElementById('newPassword').value; const confirmPass = document.getElementById('confirmNewPassword').value;
+                    if (current !== state.currentUser.password) { alert('Current password is incorrect'); return; }
+                    if (newPass.length < 6) { alert('Password must be at least 6 characters'); return; }
+                    if (newPass !== confirmPass) { alert('New passwords do not match'); return; }
+                    state.currentUser.password = newPass;
+                    const userIndex = state.students.findIndex(s => s.rollNumber === state.currentUser.rollNumber);
+                    if (userIndex !== -1) { state.students[userIndex].password = newPass; }
+                    saveState(); closeModal(); alert('Password changed successfully!');
+                });
+                openModal("Change Password", body, [createButton('Cancel', 'btn', closeModal), changeBtn]);
+            }
+            
+            function openHelpModal() {
+                const body = `<div class="help-section"><div class="help-card"><div class="help-title"><i class="help-icon fas fa-question-circle"></i><h3>How to Apply for Leave</h3></div><p>To apply for leave, go to the Dashboard tab and fill out the leave application form. You can now apply for same-day leaves (e.g., from 10 AM to 6 PM).</p></div><div class="help-card"><div class="help-title"><i class="help-icon fas fa-user-circle"></i><h3>Updating Your Profile</h3></div><p>You can update your personal information in the Profile tab. Remember to save your changes after updating.</p></div><div class="help-card"><div class="help-title"><i class="help-icon fas fa-key"></i><h3>Password Management</h3></div><p>To change your password, go to your Profile and click on the Change Password button. You'll need to provide your current password.</p></div><div class="help-card"><div class="help-title"><i class="help-icon fas fa-calendar-alt"></i><h3>Using the Calendar</h3></div><p>The Calendar tab shows your leave history. Days with a red dot indicate days you were on leave.</p></div></div>`;
+                openModal("Help & Support", body, [createButton('Close', 'btn', closeModal)]);
+            }
+            
+            function handleForgotPassword() { const body = `<form id="verifyUserForm" class="form-grid" style="gap: 1rem; display: flex; flex-direction: column;"><p>Enter your details to receive an OTP.</p><div class="form-group"><input type="text" id="forgotRoll" placeholder="Roll Number" required></div><div class="form-group"><input type="tel" id="forgotPhone" placeholder="Phone Number" required></div><div class="form-group"><input type="text" id="forgotPet" placeholder="Your Pet's Name" required></div></form>`; const sendOtpBtn = createButton('Send OTP', 'btn btn-primary', () => document.getElementById('verifyUserForm').requestSubmit()); openModal('Forgot Password - Step 1', body, [createButton('Cancel', 'btn', closeModal), sendOtpBtn]); document.getElementById('verifyUserForm').onsubmit = (e) => { e.preventDefault(); const roll = document.getElementById('forgotRoll').value; const phone = document.getElementById('forgotPhone').value; const pet = document.getElementById('forgotPet').value.toLowerCase().trim(); const student = state.students.find(s => s.rollNumber === roll && s.phone === phone && s.petName === pet); if (student) { const otp = Math.floor(1000 + Math.random() * 9000); state.otpContext = { otp: otp, rollNumber: student.rollNumber }; alert(`(DEMO) Your OTP is: ${otp}`); showResetPasswordModal(); } else { alert('The details provided do not match any account.'); } }; }
+            function handleAdminPasswordReset() { const body = `<form id="adminResetForm" style="gap:1rem;display:flex;flex-direction:column;"><div class="form-group"><input type="password" id="currentPassword" placeholder="Current Password" required></div><div class="form-group"><input type="password" id="newAdminPassword" placeholder="New Password" required></div><div class="form-group"><input type="password" id="confirmNewAdminPassword" placeholder="Confirm New Password" required></div></form>`; const resetBtn = createButton('Reset Password', 'btn btn-primary', () => document.getElementById('adminResetForm').requestSubmit()); openModal('Admin Password Reset', body, [createButton('Cancel', 'btn', closeModal), resetBtn]); document.getElementById('adminResetForm').onsubmit = (e) => { e.preventDefault(); const cp = document.getElementById('currentPassword').value; const np = document.getElementById('newAdminPassword').value; const cnp = document.getElementById('confirmNewAdminPassword').value; if (state.currentUser.password !== cp) { alert('Current password is incorrect'); return; } if (np.length < 6) { alert('Password must be at least 6 characters'); return; } if (np !== cnp) { alert('New passwords do not match'); return; } const adminIndex = state.students.findIndex(s => s.rollNumber === state.currentUser.rollNumber); if (adminIndex !== -1) { state.students[adminIndex].password = np; state.currentUser.password = np; saveState(); alert('Password changed successfully!'); closeModal(); } }; }
+            function showResetPasswordModal() { const body = `<form id="resetPassForm" style="gap: 1rem; display: flex; flex-direction: column;"><p>Enter the OTP and your new password.</p><div class="form-group"><input type="number" id="otpInput" placeholder="Enter 4-digit OTP" required></div><div class="form-group"><input type="password" id="newPass" placeholder="New Password" required></div><div class="form-group"><input type="password" id="confirmNewPass" placeholder="Confirm New Password" required></div></form>`; const resetBtn = createButton('Reset Password', 'btn btn-primary', () => document.getElementById('resetPassForm').requestSubmit()); openModal('Forgot Password - Step 2', body, [createButton('Cancel', 'btn', closeModal), resetBtn]); document.getElementById('resetPassForm').onsubmit = (e) => { e.preventDefault(); const enteredOtp = parseInt(document.getElementById('otpInput').value, 10); const newPass = document.getElementById('newPass').value; const confirmPass = document.getElementById('confirmNewPass').value; if (enteredOtp !== state.otpContext.otp) { alert('Invalid OTP.'); return; } if (!newPass || newPass.length < 6) { alert('Password must be at least 6 characters.'); return; } if (newPass !== confirmPass) { alert('New passwords do not match.'); return; } const studentIndex = state.students.findIndex(s => s.rollNumber === state.otpContext.rollNumber); if (studentIndex !== -1) { state.students[studentIndex].password = newPass; saveState(); alert('Password has been reset successfully!'); state.otpContext = { otp: null, rollNumber: null }; closeModal(); } }; }
+            function downloadCSV(data, filename) { if (data.length === 0) return alert("No data to export."); const headers = Object.keys(data[0]); const csv = [headers.join(','), ...data.map(row => headers.map(h => JSON.stringify(row[h])).join(','))].join('\n'); const blob = new Blob([csv], { type: 'text/csv' }); const url = window.URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); window.URL.revokeObjectURL(url); }
+
+            // --- INITIALIZE APP ---
+            function initializeApp() {
+                if (!state.students.some(s => s.role === 'admin')) { state.students.unshift({ name: 'Shaan (Admin)', rollNumber: '9508382292', phone: '9508382292', branch: 'Admin', semester: 'N/A', roomNumber: 'N/A', petName: 'admin', password: 'Shaan@9508', role: 'admin' }); saveState(); }
+                setupInitialHTML();
+                setTheme(currentTheme);
+                setupEventListeners();
+                const rememberedUser = JSON.parse(localStorage.getItem('rememberedUser'));
+                if (rememberedUser) { document.getElementById('loginUsername').value = rememberedUser.username; document.getElementById('loginPassword').value = rememberedUser.password; document.getElementById('rememberMe').checked = true; }
+                const loggedInUser = JSON.parse(sessionStorage.getItem('currentUser'));
+                if (loggedInUser) {
+                    state.currentUser = loggedInUser;
+                    renderUIForCurrentUser();
+                    if (loggedInUser.role === 'admin') { startAdminAutoRefresh(); }
+                } else { navigateTo('loginPage'); }
+            }
+            initializeApp();
+        });
+    </script>
+</body>
+</html>
